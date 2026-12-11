@@ -52,7 +52,7 @@ omarchy restart shell
 ~/.config/omarchy/plugins/boardhydra.desk/setup.sh
 ```
 
-The script asks for an API key (BoardHydra → Settings → API keys; it starts with `bh_live_`) and lets you choose a board. It writes `~/.config/boardhydra-desk/config.json` with permissions 600. The key is passed to `curl` and `jq` on stdin, so it never appears in a process list. API calls count toward your plan's request quota. Attachment thumbnails are cached in `~/.cache/boardhydra-desk` (mode 700).
+The script asks for an API key (BoardHydra → Settings → API keys; it starts with `bh_live_`) and lets you choose a board. It writes `~/.config/boardhydra-desk/config.json` with permissions 600. The key is passed to `curl` and `jq` on stdin, so it never appears in a process list. Before saving, it checks the config folder and every folder above it the way the desk checks its own storage, writes the key into a freshly created private file, and moves that into place in one step. It refuses a symlinked or shared folder, a `config.json` that is a link or not yours, and any API address that isn't `https://` (or this computer). API calls count toward your plan's request quota. Attachment thumbnails are cached in `~/.cache/boardhydra-desk` (mode 700).
 
 In synced mode you can open a card to edit its labels, members, due date, description, checklists and attachments. Click the board name in the top bar to open its menu:
 
@@ -112,6 +112,8 @@ Service plugins don't hot-reload, so run `omarchy restart shell` after every upd
 ## Validation
 
 Run `node --test tests/*.test.mjs` to check style validation, filters and reusable template data. Run `bash tests/board.sh` from a running Omarchy desktop to check shared-board migration, completion persistence, API success and failure, automation-driven card moves, and rendering with temporary data.
+
+Run `bash tests/setup.sh` (needs `bash`, `curl`, `jq` and `python3`; run it as a normal user) to check how `setup.sh` saves the API key: planted files and symlinks, shared folders, hard links and plain-http addresses.
 
 Run `bash tests/tools.sh` to check local and synced filters, bulk completion/moves/labels/assignments/archiving, partial failures, rate limits, template persistence and template creation against a temporary mock API.
 
