@@ -15,7 +15,9 @@ jobs:
         with:
           node-version: '24'
       - run: node --test tests/*.test.mjs
+      - name: Check how setup.sh saves the API key
+        run: bash tests/setup.sh
       - name: Check shell syntax and patch whitespace
         run: |
-          bash -n setup.sh tests/board.sh tests/tools.sh
+          bash -n setup.sh tests/board.sh tests/tools.sh tests/setup.sh
           git diff --check
