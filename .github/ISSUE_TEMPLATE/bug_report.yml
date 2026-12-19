@@ -1,0 +1,82 @@
+name: Bug report
+description: Something in BoardHydra Desk isn't working
+labels:
+- bug
+body:
+- type: markdown
+  attributes:
+    value: |-
+      **Issues are public.** Don't post passwords, tokens, API keys or personal data, and check screenshots and logs for them first.
+
+      Found a security problem? Don't open an issue: see the [security policy](https://hydrasoftware.dev/security).
+- type: dropdown
+  id: area
+  attributes:
+    label: Where is the problem?
+    options:
+    - Cards, lists or editing
+    - Sync with BoardHydra
+    - setup.sh
+    - Search, filters, bulk actions or templates
+    - Appearance
+    - Quick-add
+    - Install or update
+    - Something else
+  validations:
+    required: true
+- type: textarea
+  id: what-happened
+  attributes:
+    label: What happened?
+  validations:
+    required: true
+- type: textarea
+  id: steps
+  attributes:
+    label: Steps to reproduce
+    placeholder: |-
+      1.
+      2.
+      3.
+  validations:
+    required: true
+- type: textarea
+  id: expected
+  attributes:
+    label: What did you expect?
+  validations:
+    required: true
+- type: dropdown
+  id: mode
+  attributes:
+    label: Mode
+    options:
+    - Local
+    - Synced
+    - Both or not sure
+  validations:
+    required: true
+- type: input
+  id: plugin-version
+  attributes:
+    label: Plugin version
+    description: The version in manifest.json
+  validations:
+    required: true
+- type: input
+  id: omarchy-version
+  attributes:
+    label: Omarchy version
+    description: Run omarchy-version
+  validations:
+    required: true
+- type: input
+  id: monitors
+  attributes:
+    label: Monitors and scaling
+    description: For display problems, for example 2 monitors, one at 1.5x.
+- type: textarea
+  id: extra
+  attributes:
+    label: Screenshots or logs
+    description: 'Shell log lines that mention the plugin help. Never attach config.json: it holds your key. Remove keys and personal data first.'
